@@ -27,6 +27,7 @@ class StoreProductRequest extends FormRequest
             'description'=> ['nullable','string'],
             'price'=> ['required', 'numeric', 'between:0.01,99999999.99', 'decimal:0,2'],
             'stock'=> ['integer','required','min:0'],
+            'category_id'=> ['nullable','integer','exists:categories,id'],
         ];
     }
 }

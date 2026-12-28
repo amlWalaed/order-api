@@ -26,7 +26,8 @@ class UpdateProductRequest extends FormRequest
             'name'=> ['sometimes','string','max:255'],
             'description'=> ['sometimes','nullable','string'],
             'price'=> ['sometimes','numeric', 'between:0.01,99999999.99', 'decimal:0,2'],
-            'stock'=> ['sometimes','integer','min:0',],
+            'stock'=> ['sometimes','integer','min:0'],
+            'category_id'=> ['sometimes','nullable','integer','exists:categories,id'],
         ];
     }
 }

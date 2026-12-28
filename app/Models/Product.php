@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @property int $id
@@ -22,14 +24,23 @@ use Illuminate\Database\Eloquent\Model;
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Product wherePrice($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Product whereStock($value)
  * @method static \Illuminate\Database\Eloquent\Builder<static>|Product whereUpdatedAt($value)
+ * @property int|null $category_id
+ * @method static \Illuminate\Database\Eloquent\Builder<static>|Product whereCategoryId($value)
  * @mixin \Eloquent
  */
-class Product extends Model
-{
-    protected $fillable = [
+#[Fillable([
         "name",
         'description',
         'price',
         'stock',
-    ];
+        'category_id'
+    ])]
+class Product extends Model
+{
+    /**
+     * @return BelongsTo<Category, $this>
+     */
+    public function category(): BelongsTo{
+        return $this->belongsTo(Category::class);
+    }
 }
